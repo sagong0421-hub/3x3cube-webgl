@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CUBE 3×3 · WebGL 큐브 회전</title>
+    <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+    <h1>3 X 3  CUBE <span>컴퓨터그래픽스 1분반 32230891 김영재</span></h1>
+</header>
+
+<p>마우스로 드래그하면 큐브 전체가 돌아갑니다. 면을 클릭해 선택한 뒤 ↺ / ↻ 버튼으로 돌리세요.</p>
+<p><span id="view-name">전체 보기</span> / <span id="projection-name">원근 투영</span> / <span id="motion-state">정지 상태</span></p>
+
+<div>
+    선택한 면: <span id="selection-info">아직 선택한 면이 없어요</span>
+    <button id="selected-ccw">↺ 반시계 90°</button>
+    <button id="selected-cw">↻ 시계 90°</button>
+</div>
+<p id="layer-status">큐브의 면을 클릭해서 선택하세요.</p>
+
+<div>
+    <label for="zoom-slider">확대·축소 70%</label>
+    <input id="zoom-slider" type="range" min="70" max="120" step="1" value="100">
+    120% / 현재 <span id="zoom-value">100%</span>
+</div>
+
+<p>
+    정면 보기:
+    <button id="view-all">전체</button>
+    <button id="view-front">초록</button>
+    <button id="view-back">파랑</button>
+    <button id="view-left">주황</button>
+    <button id="view-right">빨강</button>
+    <button id="view-top">흰색</button>
+    <button id="view-bottom">노랑</button>
+</p>
+<p>
+    <button id="rotation-button">전체 자동 회전 켜기</button>
+    <button id="cube-reset-button">큐브 초기화</button>
+    <button id="reset-button">시점 초기화</button>
+</p>
+
+<canvas id="gl-canvas" width="640" height="512">
+    WebGL을 지원하는 브라우저에서 열어 주세요.
+</canvas>
+<p>선택한 면은 금색 테두리로 표시됩니다. 전체를 드래그하면 선택이 해제됩니다.</p>
+<p>면 회전 방향은 선택한 면을 바라보는 기준입니다. 확대·축소는 바를 움직이는 동안 반영됩니다.</p>
+
+<!-- 06-viewing p.69의 정점 shader와 제공 cube 예제의 단편 shader. -->
+<script id="vertex-shader" type="x-shader/x-vertex">
+attribute vec4 vPosition;
+attribute vec4 vColor;
+varying vec4 fColor;
+uniform mat4 modelViewMatrix;
+uniform mat4 projectionMatrix;
+void main() {
+    gl_Position = projectionMatrix * modelViewMatrix * vPosition;
+    fColor = vColor;
+}
+</script>
+<script id="fragment-shader" type="x-shader/x-fragment">
+precision mediump float;
+varying vec4 fColor;
+void main() {
+    gl_FragColor = fColor;
+}
+</script>
+<script src="Common/webgl-utils.js"></script>
+<script src="Common/initShaders.js"></script>
+<script src="Common/MV.js"></script>
+<script src="cube.js"></script>
+</body>
+</html>
